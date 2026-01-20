@@ -1,0 +1,107 @@
+/* distill.css */
+
+/* --- Fonts & Variables --- */
+@import url('[https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700;900&display=swap](https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700;900&display=swap)');
+
+:root {
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --secondary-text: #666;
+    --accent-color: #D54F4F;
+    --code-bg: #f8f9fa;
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+    --slide-padding: 60px;
+}
+
+.reveal {
+    font-family: var(--font-body);
+    font-size: 24px; /* Base size override */
+    color: var(--text-color);
+    background-color: var(--bg-color);
+}
+
+/* --- Typography Overrides --- */
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+    font-family: var(--font-heading);
+    color: #1a1a1a;
+    text-transform: none; /* Undo standard reveal caps */
+    letter-spacing: -0.02em;
+}
+
+.reveal h1 { font-size: 2.7em; font-weight: 700; margin-bottom: 0.5em; }
+.reveal h2 { font-size: 2.5em; font-weight: 700; margin-bottom: 0.5em; }
+.reveal h3 { font-size: 1.2em; font-weight: 700; color: var(--secondary-text); letter-spacing: 0.05em; }
+
+.reveal p {
+    font-size: 1.1em;
+    line-height: 1.7;
+    text-align: left;
+    margin-bottom: 1.4em;
+}
+
+.reveal strong { font-weight: 700; color: #000; }
+.reveal em { font-style: italic; color: #555; }
+
+.reveal a {
+    color: var(--text-color);
+    text-decoration: none;
+    border-bottom: 2px solid rgba(213, 79, 79, 0.3);
+}
+
+.reveal a:hover {
+    border-bottom-color: var(--accent-color);
+    background-color: rgba(213, 79, 79, 0.05);
+    color: var(--accent-color);
+}
+
+/* --- Code Blocks (Updated for Line Numbers & Wrapping) --- */
+.reveal pre {
+    box-shadow: none;
+    background: var(--code-bg);
+    border-radius: 8px;
+    font-family: 'Fira Code', monospace;
+    width: 100%;
+    margin: 0 0 1.5em 0;
+    text-align: left;
+}
+
+.reveal pre code {
+    background: transparent;
+    color: #333;
+    padding: 20px;
+    max-height: none;
+    
+    /* Code Wrapping settings */
+    white-space: pre-wrap;       /* Wrap long lines */
+    word-break: break-word;      /* Prevent overflow */
+    overflow-wrap: break-word;   /* Standard property for wrapping */
+}
+
+.reveal pre code .linenr {
+    color: #999;
+    padding-right: 15px;
+    border-right: 1px solid #ddd;
+    margin-right: 15px;
+    display: inline-block;
+    user-select: none;
+}
+
+
+/* --- Scrollable Slide Support --- */
+/* Targeting the Reveal section element specifically */
+.reveal .slides section.scrollable {
+    overflow-y: auto !important;
+    height: 100%;
+    display: block; /* Overrides default flex behavior */
+    padding-bottom: 80px; /* Space for controls */
+    
+    /* Hide scrollbar for IE, Edge and Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.reveal .slides section.scrollable::-webkit-scrollbar {
+    display: none;
+}
